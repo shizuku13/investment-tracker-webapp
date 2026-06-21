@@ -1,0 +1,115 @@
+/* ===========================================================
+   Стилі сторінки профілю (profile.html)
+
+   Містить оформлення:
+   - Картка профілю (.profile-card) — аватар, інфо, статус
+   - Розділювач (.profile-divider) — лінія між секціями
+   - Секція портфеля (.profile-portfolio-*) — статистика
+   - Кнопка виходу (.btn--logout)
+   - Стан «не авторизований» (.profile-not-logged)
+   =========================================================== */
+.profile-section {
+  padding: 80px 0 60px;
+  min-height: 60vh;
+}
+.profile-card {
+  max-width: 520px;
+  margin: 0 auto;
+  background: #151f2b;
+  border: 1px solid #1e2d3d;
+  border-radius: 16px;
+  padding: 40px 32px;
+  text-align: center;
+}
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 20px;
+}
+.profile-card h1 {
+  font-size: 24px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.profile-card .profile-email {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+.profile-info {
+  text-align: left;
+  margin-bottom: 0;
+}
+.profile-info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #1e2d3d;
+  font-size: 14px;
+}
+.profile-info-row:last-child {
+  border-bottom: none;
+}
+.profile-info-label {
+  color: #94a3b8;
+}
+.profile-info-value {
+  color: #e2e8f0;
+  font-weight: 500;
+}
+.btn--logout {
+  display: inline-block;
+  padding: 12px 32px;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  text-decoration: none;
+}
+.btn--logout:hover {
+  background: #dc2626;
+  transform: scale(1.05);
+}
+.profile-not-logged {
+  text-align: center;
+  padding: 60px 20px;
+  color: #94a3b8;
+}
+.profile-not-logged h2 {
+  color: #fff;
+  margin-bottom: 12px;
+}
+.profile-not-logged .btn {
+  margin-top: 16px;
+}
+
+/* --- Profile card divider & portfolio section --- */
+.profile-divider {
+  border: 0;
+  border-top: 1px solid #1e2d3d;
+  margin: 20px 0;
+}
+.profile-portfolio-title {
+  color: #fff;
+  margin-bottom: 16px;
+  text-align: left;
+  font-size: 18px;
+}
+.profile-portfolio-block {
+  text-align: left;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.profile-status-active {
+  color: #10b981;
+}

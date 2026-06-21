@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Real-time currency, cryptocurrency, stock and ETF rates"
+    />
+    <title>FinanceTrackerFF - Currency, Crypto, Stock & ETF Rates</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=5" />
+  </head>
+
+  <body>
+    <script src="assets/js/config.js?v=5"></script>
+    <script src="assets/js/header-auth.js?v=5"></script>
+    <script src="assets/js/script.js?v=5" defer></script>
+
+    <!-- ===========================================================
+         HEADER — Шапка сайту
+         Структура: Логотип | Навігація | Кнопки (Log in, Sign up)
+         Використовуємо display: flex для горизонтального розташування.
+         position: sticky — шапка «прилипає» до верху при прокрутці.
+         =========================================================== -->
+    <header class="header">
+      <div class="container">
+        <!-- Логотип: картинка logo.png 
+                 Файл logo.png лежить у  папці проєкту assets/img/logo.png.
+                 height: 32px в CSS обмежує висоту, width: auto — зберігає пропорції. -->
+        <a href="index.html" class="logo">
+          <img src="assets/img/logo.png" alt="FinanceTrackerFF Logo" />
+        </a>
+
+        <!-- Бургер-меню (ЛР8: classList.toggle) —
+                 Відображається на мобільних, при кліку toggle класу .nav--open -->
+        <button class="burger" id="burgerBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="mainNav">
+          <ul class="nav__list">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="markets.html">Markets</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </nav>
+
+        <!-- Кнопки авторизації:
+                 Log in — текстова кнопка (btn--ghost), без фону.
+                 Sign up — зелена кнопка (btn--signup), привертає увагу. -->
+        <div class="header__right">
+          <a href="login.html" class="btn btn--ghost">Log in</a>
+          <a href="signup.html" class="btn btn--signup">Sign up</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===========================================================
+             HERO-СЕКЦІЯ — Головний банер сайту
+             Два стовпці поруч (display: flex):
+             Лівий — заголовок, опис, кнопки дій.
+             Правий — блок «LIVE PRICES» з поточними цінами криптовалют.
+             =========================================================== -->
+      <section id="hero" class="hero">
+        <div class="container">
+          <!-- --- ЛІВА ЧАСТИНА --- -->
+          <div class="hero__text">
+            <!-- Бейдж «LIVE MARKET DATA» —
+                         маленький зелений індикатор з рамкою,
+                         показує що дані оновлюються в реальному часі.
+                         ⚡ — символ блискавки (Unicode). -->
+            <div class="badge">⚡ Live Market Data</div>
+
+            <!-- Головний заголовок.
+                         <span> виділяє слово «Інвестиції» зеленим кольором,
+                         створюючи акцент (color: #10b981). -->
+            <h1 class="hero__title">
+              Track Your<br /><span>Investments</span>
+            </h1>
+
+            <!-- Короткий опис що робить платформа.
+                         Приглушений сірий колір для другорядного тексту. -->
+            <p class="hero__desc">
+              Monitor crypto, stocks, ETFs and currencies in one place. Build
+              your portfolio and track performance with real-time data.
+            </p>
+
+            <!-- Дві кнопки:
+                         1) «Get Started» — зелена (основна дія).
+                            → — символ стрілки (Unicode).
+                         2) «Explore Markets» — прозора з рамкою (другорядна дія). -->
+            <div class="hero__buttons">
+              <a href="signup.html" class="btn btn--signup">Get Started →</a>
+              <a href="markets.html" class="btn btn--secondary"
+                >Explore Markets</a
+              >
+            </div>
+          </div>
+
+          <!-- --- ПРАВА ЧАСТИНА: LIVE PRICES ---
+                     Блок з поточними цінами 4-х криптовалют.
+                     Кожен рядок (.price-row) — flex-контейнер:
+                     Іконка | Назва+тікер | Ціна+зміна -->
+          <div class="hero__prices">
+            <div class="live-prices__label">
+              Live Prices
+              <small
+                id="crypto-update-time"
+                class="u-font-normal u-text-gray"
+              ></small>
+            </div>
+
+            <!-- Bitcoin — фон іконки помаранчевий (#f7931a),
+                         літера «₿» як символ, ціна і % зміни праворуч -->
+            <div class="price-row" data-coin="bitcoin">
+              <div class="price-icon price-icon--btc">₿</div>
+              <div class="price-name">
+                <strong>Bitcoin</strong>
+                <small>BTC</small>
+              </div>
+              <div class="price-value">
+                <strong>$97,450.00</strong>
+                <span class="change--positive">+2.35%</span>
+              </div>
+            </div>
+
+            <!-- Ethereum — фон іконки синій (#627eea) -->
+            <div class="price-row" data-coin="ethereum">
+              <div class="price-icon price-icon--eth">Ξ</div>
+              <div class="price-name">
+                <strong>Ethereum</strong>
+                <small>ETH</small>
+              </div>
+              <div class="price-value">
+                <strong>$3,280.50</strong>
+                <span class="change--positive">+1.12%</span>
+              </div>
+            </div>
+
+            <!-- Tether — фон іконки зелений (#26a17b) -->
+            <div class="price-row" data-coin="tether">
+              <div class="price-icon price-icon--usdt">₮</div>
+              <div class="price-name">
+                <strong>Tether</strong>
+                <small>USDT</small>
+              </div>
+              <div class="price-value">
+                <strong>$1.00</strong>
+                <span class="change--negative">-0.01%</span>
+              </div>
+            </div>
+
+            <!-- USDC — фон іконки синій (#2775ca) -->
+            <div class="price-row" data-coin="usd-coin">
+              <div class="price-icon price-icon--usdc">$</div>
+              <div class="price-name">
+                <strong>USDC</strong>
+                <small>USDC</small>
+              </div>
+              <div class="price-value">
+                <strong>$1.00</strong>
+
+                <span class="change--negative">-0.01%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================================================
+             СЕКЦІЇ З КАРТКАМИ — Валюти, Крипто, Акції, ETF
+             Кожна секція містить:
+             - Заголовок h2 з emoji-іконкою
+             - Сітку карток (.cards) — CSS Grid автоматично розподіляє
+               картки по колонках (мінімальна ширина 280px).
+             Картки (.card) мають ефект hover — при наведенні піднімаються
+             вгору (transform: translateY(-4px)) і рамка стає зеленою.
+             =========================================================== -->
+
+      <!-- Секція о общем -->
+      <section id="about" class="section">
+        <div class="container">
+          <h2>Everything You Need</h2>
+          <h3>Track, analyze, and manage your investment portfolio</h3>
+          <div class="cards">
+            <div class="card">
+              <div class="card-icon card-icon--data">📊</div>
+              <div class="card-body">
+                <h3>Real-Time Data</h3>
+                <h4>
+                  Live prices for crypto, stocks, ETFs, and forex powered by
+                  CoinGecko
+                </h4>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-icon card-icon--portfolio">💼</div>
+              <div class="card-body">
+                <h3>Portfolio Tracker</h3>
+                <h4>
+                  Track your holdings, profit/loss, and asset allocation with
+                  interactive charts
+                </h4>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-icon card-icon--broker">🤝</div>
+              <div class="card-body">
+                <h3>Trusted Broker</h3>
+                <h4>
+                  Trade with Freedom Finance, a reliable broker with competitive
+                  rates
+                </h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Секція макрету -->
+      <section id="market" class="section">
+        <div class="container">
+          <h2>
+            📈 Market Overview
+            <small
+              id="stock-update-time"
+              class="u-font-normal u-text-gray"
+            ></small>
+          </h2>
+          <h3>Top performing assets today</h3>
+
+          <!-- ЛР10 Завдання 4: Фільтрація карток (пошук) -->
+          <div class="u-text-center u-mb-24">
+            <input
+              type="text"
+              id="marketSearchInput"
+              placeholder="🔍 Search by ticker or name (e.g. AAPL, Tesla...)"
+              class="market-search-input"
+            />
+          </div>
+          <div class="cards">
+            <div class="card" data-symbol="AAPL">
+              <div class="card-info">
+                <h3>AAPL</h3>
+                <h4>Apple Inc.</h4>
+              </div>
+              <div class="price-right">
+                <p class="rate">$235.42</p>
+                <span class="change positive">+0.85%</span>
+              </div>
+            </div>
+
+            <div class="card" data-symbol="MSFT">
+              <div class="card-info">
+                <h3>MSFT</h3>
+                <h4>Microsoft Corp.</h4>
+              </div>
+              <div class="price-right">
+                <p class="rate">$448.76</p>
+                <span class="change positive">+1.12%</span>
+              </div>
+            </div>
+
+            <div class="card" data-symbol="GOOGL">
+              <div class="card-info">
+                <h3>GOOGL</h3>
+                <h4>Alphabet Inc.</h4>
+              </div>
+              <div class="price-right">
+                <p class="rate">$188.34</p>
+                <span class="change negative">-0.42%</span>
+              </div>
+            </div>
+
+            <div class="card" data-symbol="NVDA">
+              <div class="card-info">
+                <h3>NVDA</h3>
+                <h4>NVIDIA Corp.</h4>
+              </div>
+              <div class="price-right">
+                <p class="rate">$138.52</p>
+                <span class="change positive">+2.34%</span>
+              </div>
+            </div>
+
+            <div class="card" data-symbol="TSLA">
+              <div class="card-info">
+                <h3>TSLA</h3>
+                <h4>Tesla Inc.</h4>
+              </div>
+              <div class="price-right">
+                <p class="rate">$348.15</p>
+                <span class="change negative">-1.15%</span>
+              </div>
+            </div>
+
+            <div class="card" data-symbol="SPY">
+              <div class="card-info">
+                <h3>SPY</h3>
+                <h4>SPDR S&P 500 ETF</h4>
+              </div>
+              <div class="price-right">
+                <p class="rate">$3,280.50</p>
+                <span class="change positive">+0.67%</span>
+              </div>
+            </div>
+
+            <div class="card" data-symbol="QQQ">
+              <div class="card-info">
+                <h3>QQQ</h3>
+                <h4>Invesco QQQ Trust ETF</h4>
+              </div>
+              <div class="price-right">
+                <p class="rate">$528.34</p>
+                <span class="change positive">+1.12%</span>
+              </div>
+            </div>
+
+            <div class="card" data-symbol="VOO">
+              <div class="card-info">
+                <h3>VOO</h3>
+                <h4>Vanguard S&P 500 ETF</h4>
+              </div>
+              <div class="price-right">
+                <p class="rate">$548.12</p>
+                <span class="change positive">+0.65%</span>
+              </div>
+            </div>
+
+            <div class="card" data-symbol="GLD">
+              <div class="card-info">
+                <h3>GLD</h3>
+                <h4>SPDR Gold Shares ETF</h4>
+              </div>
+              <div class="price-right">
+                <p class="rate">$462.62</p>
+                <span class="change negative">+2.49%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Секція акцій: Apple та Tesla -->
+      <section id="freedom-finance" class="section">
+        <div class="container">
+          <div class="broker-banner">
+            <div class="broker-text">
+              <span class="broker-badge">Recommended Broker</span>
+              <h2 class="u-flex-gap12">
+                <svg
+                  width="36"
+                  height="42"
+                  viewBox="0 0 36 42"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M18 0L36 7v14c0 11.6-7.7 19.5-18 21C7.7 40.5 0 32.6 0 21V7L18 0z"
+                    fill="white"
+                  />
+                  <path
+                    d="M18 3L33 9v12c0 9.9-6.4 16.8-15 18C9.4 37.8 3 30.9 3 21V9L18 3z"
+                    fill="#3baa35"
+                  />
+                  <path d="M12 13h14v3.5H16v4h8v3.5h-8v8H12V13z" fill="white" />
+                </svg>
+                Freedom Finance
+              </h2>
+              <p>
+                Invest with a trusted broker. One of the best providers of
+                financial instruments.
+              </p>
+            </div>
+            <a
+              href="https://freedom24.com/invite_from/16381284"
+              target="_blank"
+              class="btn--white"
+              >Open Account</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="binance" class="section">
+        <div class="container">
+          <div class="broker-banner broker-banner--orange">
+            <div class="broker-text">
+              <span class="broker-badge">Recommended Exchange</span>
+              <h2 class="u-flex-gap12">
+                <svg
+                  width="36"
+                  height="36"
+                  viewBox="0 0 126 126"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M38.4 63L23.1 78.3L7.8 63L23.1 47.7L38.4 63ZM63 38.4L84.4 59.8L99.7 44.5L63 7.8L26.3 44.5L41.6 59.8L63 38.4ZM102.9 47.7L87.6 63L102.9 78.3L118.2 63L102.9 47.7ZM63 87.6L41.6 66.2L26.3 81.5L63 118.2L99.7 81.5L84.4 66.2L63 87.6ZM63 78.3L78.3 63L63 47.7L47.7 63L63 78.3Z"
+                    fill="white"
+                  />
+                </svg>
+                Binance
+              </h2>
+              <p>
+                The world's largest crypto exchange. Trade Bitcoin, Ethereum and
+                600+ altcoins with low fees.
+              </p>
+            </div>
+            <a
+              href="https://www.binance.com/referral/earn-together/refer2earn-usdc/claim?hl=ru-UA&ref=GRO_28502_BPMUU&utm_source=default"
+              target="_blank"
+              class="btn--white u-text-orange"
+              >Open Account</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================================================
+           ЛР10 Завдання 5: РОБОТА З JSON — Секція «Popular Strategies»
+           Локальний JSON-масив рендериться в DOM через JS.
+           Використовується forEach + createElement + appendChild.
+           =========================================================== -->
+      <section id="strategies" class="section">
+        <div class="container">
+          <h2>🎯 Popular Strategies</h2>
+          <h3>Investment approaches for every goal</h3>
+
+          <!-- Контейнер заповнюється через JS із JSON-масиву -->
+          <div class="cards" id="strategiesContainer"></div>
+        </div>
+      </section>
+
+      <!-- ===========================================================
+           ЛР9: СЕКЦІЯ «LATEST NEWS» — GET-запит (Fetch API)
+           Дані завантажуються з JSONPlaceholder API через async/await.
+           Картки рендеряться у DOM. Є кнопка «Load More» для пагінації.
+           При помилці API — показується повідомлення.
+           =========================================================== -->
+      <section id="news-feed" class="section">
+        <div class="container">
+          <h2>📰 Latest News</h2>
+          <h3>Financial insights and updates</h3>
+
+          <!-- Контейнер для карток новин (заповнюється через JS) -->
+          <div class="news-cards" id="newsCards"></div>
+
+          <!-- Повідомлення про помилку API -->
+          <div class="news-error u-d-none" id="newsError">
+            ⚠️ Unable to load news. Please try again later.
+          </div>
+
+          <!-- Кнопка "Load More" — довантаження наступної сторінки -->
+          <div class="u-text-center u-mt-24">
+            <button class="btn btn--load-more" id="loadMoreBtn">
+              Load More ↓
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===========================================================
+         FOOTER — Підвал сайту
+         Містить копірайт і застереження.
+         border-top — візуально відділяє від контенту.
+         text-align: center — текст по центру.
+         =========================================================== -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 FinanceTracker. All rights reserved.</p>
+        <p>Data is provided for informational purposes only.</p>
+      </div>
+    </footer>
+  </body>
+</html>

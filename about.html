@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="About FinanceTrackerFF: mission, project information, license, and liability disclaimer"
+    />
+    <title>FinanceTrackerFF - About</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=5" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="assets/img/logo.png" alt="FinanceTrackerFF Logo" />
+        </a>
+
+        <button class="burger" id="burgerBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="mainNav">
+          <ul class="nav__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="markets.html">Markets</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </nav>
+
+        <div class="header__right">
+          <a href="login.html" class="btn btn--ghost">Log in</a>
+          <a href="signup.html" class="btn btn--signup">Sign up</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section about-page-hero">
+        <div class="container">
+          <h1>About FinanceTrackerFF</h1>
+          <p class="about-page-lead">
+            FinanceTrackerFF is an educational web project created to practice
+            frontend development and demonstrate how to work with market data,
+            interfaces, and API integrations.
+          </p>
+          <p class="about-page-spark">
+            Learning by building: turning real market flows into a clean,
+            practical interface.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="u-text-center">Main Project Goal</h2>
+          <h3 class="u-text-center u-font-normal u-text-gray-light u-font-18 u-mt-0 u-mb-48">
+            Provide a clear educational tool for viewing and understanding
+            financial data
+          </h3>
+
+          <div class="cards">
+            <article class="card">
+              <div class="card-icon card-icon--data">🎯</div>
+              <div class="card-body">
+                <h3>Project Mission</h3>
+                <h4>
+                  Show how one interface can combine news, live quotes, and
+                  basic analytics for financial instruments.
+                </h4>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-icon card-icon--portfolio">📚</div>
+              <div class="card-body">
+                <h3>Educational Purpose</h3>
+                <h4>
+                  The website was developed for educational and practical
+                  training to improve skills in HTML, CSS, JavaScript, and API
+                  usage.
+                </h4>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-icon card-icon--broker">🧩</div>
+              <div class="card-body">
+                <h3>What The Site Includes</h3>
+                <h4>
+                  Market data views, a news feed, asset cards, and supporting
+                  information pages related to the project.
+                </h4>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="about-legal-box">
+            <h2>License And Terms Of Use</h2>
+            <p>
+              All content is provided "as is" for informational and educational
+              use only.
+            </p>
+
+            <ul class="about-legal-list">
+              <li>
+                Price and news data is sourced from third-party providers and
+                may be incomplete, delayed, or inaccurate.
+              </li>
+              <li>
+                Nothing on this website constitutes investment advice, a public
+                offer, or a recommendation to perform financial transactions.
+              </li>
+              <li>
+                The developers and project owners accept no liability for any
+                direct or indirect losses resulting from use of this website.
+              </li>
+              <li>
+                Before making financial decisions, always verify information in
+                official sources and consult qualified professionals.
+              </li>
+            </ul>
+
+            <p class="about-license-note">
+              Unless stated otherwise, text and interface materials in this
+              project are intended for learning and non-commercial educational
+              practice.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 FinanceTracker. All rights reserved.</p>
+        <p>Data is provided for informational purposes only.</p>
+      </div>
+    </footer>
+
+    <script src="assets/js/header-auth.js?v=2"></script>
+    <script>
+      (function () {
+        var burgerBtn = document.getElementById("burgerBtn");
+        var mainNav = document.getElementById("mainNav");
+
+        if (!burgerBtn || !mainNav) return;
+
+        burgerBtn.addEventListener("click", function () {
+          mainNav.classList.toggle("nav--open");
+          burgerBtn.classList.toggle("burger--active");
+        });
+      })();
+    </script>
+  </body>
+</html>

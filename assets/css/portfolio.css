@@ -1,0 +1,122 @@
+      /* ===========================================================
+         Стилі сторінки портфеля (portfolio.html)
+
+         Містить оформлення:
+         - Заголовок сторінки (.portfolio-header)
+         - Статистичні картки (.portfolio-stat-card) — CSS Grid
+         - Порожній стан (.portfolio-empty) — заклик до дії
+         - Список холдингів (.holding-card) — Flexbox
+         - Стан «не авторизований» (.portfolio-not-logged)
+         =========================================================== */
+      .portfolio-section {
+        padding: 80px 0 60px;
+        min-height: 60vh;
+      }
+      .portfolio-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .portfolio-header h1 {
+        font-size: 28px;
+        color: #fff;
+        margin-bottom: 8px;
+      }
+      .portfolio-header p {
+        color: #94a3b8;
+        font-size: 15px;
+      }
+      .portfolio-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+      .portfolio-stat-card {
+        background: #151f2b;
+        border: 1px solid #1e2d3d;
+        border-radius: 12px;
+        padding: 24px;
+        text-align: center;
+        transition: border-color 0.2s, transform 0.2s;
+      }
+      .portfolio-stat-card:hover {
+        border-color: #10b981;
+        transform: translateY(-2px);
+      }
+      .portfolio-stat-label {
+        color: #94a3b8;
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+      .portfolio-stat-value {
+        color: #fff;
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .portfolio-stat-value.green { color: #10b981; }
+      .portfolio-stat-value.red { color: #ef4444; }
+      .portfolio-empty {
+        background: #151f2b;
+        border: 1px solid #1e2d3d;
+        border-radius: 16px;
+        padding: 60px 32px;
+        text-align: center;
+      }
+      .portfolio-empty-icon {
+        font-size: 56px;
+        margin-bottom: 16px;
+      }
+      .portfolio-empty h2 {
+        color: #fff;
+        font-size: 22px;
+        margin-bottom: 8px;
+      }
+      .portfolio-empty p {
+        color: #94a3b8;
+        font-size: 14px;
+        margin-bottom: 24px;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .portfolio-not-logged {
+        text-align: center;
+        padding: 60px 20px;
+        color: #94a3b8;
+      }
+      .portfolio-not-logged h2 {
+        color: #fff;
+        margin-bottom: 12px;
+      }
+
+      /* --- Holdings list --- */
+      .holdings-title {
+        color: #fff;
+        margin-bottom: 16px;
+      }
+      .holdings-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .holding-card {
+        background: #151f2b;
+        border: 1px solid #1e2d3d;
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .holding-name {
+        color: #fff;
+        font-size: 16px;
+      }
+      .holding-meta {
+        color: #94a3b8;
+      }
+      .holding-value {
+        color: #fff;
+        font-weight: 600;
+        text-align: right;
+      }

@@ -1,0 +1,183 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #0f1923;
+    color: #e2e8f0;
+}
+
+.support-page {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 12px;
+}
+
+.support-page h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #ffffff;
+    font-size: 22px;
+}
+
+.form-note {
+    text-align: center;
+    margin-bottom: 16px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.support-email {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.support-email a {
+    color: #10b981;
+    text-decoration: none;
+}
+
+.support-email a:hover {
+    text-decoration: underline;
+}
+
+.form-box {
+    border: 1px solid #1e2d3d;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1a2736;
+    padding: 20px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.contact-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    color: #e2e8f0;
+}
+
+.input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #2b3d52;
+    background: #151f2b;
+    color: #e2e8f0;
+    font-size: 14px;
+    outline: none;
+}
+
+.input:focus {
+    border-color: #10b981;
+}
+
+.btn {
+    padding: 12px 20px;
+    background: #10b981;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #059669;
+}
+
+.form-status {
+    margin-top: 14px;
+    min-height: 20px;
+    font-size: 14px;
+}
+
+.form-status--success {
+    color: #34d399;
+}
+
+.form-status--error {
+    color: #f87171;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #10b981;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+    color: #059669;
+}
+
+/* ===== Адаптивність чату — Mobile-first ===== */
+
+/* ≥ 576px — більша висота чату і відступи */
+@media (min-width: 576px) {
+    .support-page {
+        padding: 16px;
+        margin: 30px auto;
+    }
+
+    .support-page h1 {
+        font-size: 26px;
+    }
+
+    .support-email {
+        font-size: 15px;
+    }
+
+    .form-box {
+        padding: 24px;
+    }
+
+    .contact-form label {
+        font-size: 14px;
+    }
+}
+
+/* ≥ 768px — повні розміри для планшетів/десктопів */
+@media (min-width: 768px) {
+    .support-page {
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .support-page h1 {
+        font-size: 28px;
+    }
+
+    .support-email {
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    .form-box {
+        padding: 28px;
+    }
+
+    .contact-form {
+        gap: 16px;
+    }
+
+    .input {
+        padding: 14px 16px;
+        font-size: 15px;
+    }
+
+    .btn {
+        padding: 14px 24px;
+        font-size: 15px;
+    }
+}

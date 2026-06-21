@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta
+			name="description"
+			content="FinanceTrackerFF news details and full article overview"
+		/>
+		<title>FinanceTrackerFF - News Details</title>
+		<link rel="stylesheet" href="assets/css/style.css" />
+	</head>
+
+	<body>
+		<script src="assets/js/config.js?v=5"></script>
+		<script src="assets/js/header-auth.js?v=5"></script>
+		<script src="assets/js/news.js?v=4" defer></script>
+
+		<header class="header">
+			<div class="container">
+				<a href="index.html" class="logo">
+					<img src="assets/img/logo.png" alt="FinanceTrackerFF Logo" />
+				</a>
+
+				<button class="burger" id="burgerBtn" aria-label="Menu">
+					<span></span><span></span><span></span>
+				</button>
+
+				<nav class="nav" id="mainNav">
+					<ul class="nav__list">
+						<li><a href="index.html">Home</a></li>
+						<li><a href="markets.html">Markets</a></li>
+						<li><a href="news.html" class="active">News</a></li>
+						<li><a href="about.html">About</a></li>
+						<li><a href="support.html">Support</a></li>
+					</ul>
+				</nav>
+
+				<div class="header__right">
+					<a href="login.html" class="btn btn--ghost">Log in</a>
+					<a href="signup.html" class="btn btn--signup">Sign up</a>
+				</div>
+			</div>
+		</header>
+
+		<main>
+			<section class="section news-detail-page">
+				<div class="container">
+					<a href="index.html#news-feed" class="news-back-link" id="newsBackLink">← Back to latest news</a>
+
+					<section class="news-list-view u-d-none" id="newsListView">
+						<h1 class="news-list-title">Latest News</h1>
+						<p class="news-list-subtitle">All financial updates in one place</p>
+
+						<div class="news-cards" id="newsListCards"></div>
+
+						<div class="u-text-center u-mt-24">
+							<button class="btn btn--load-more" id="newsListLoadMoreBtn">Load More ↓</button>
+						</div>
+
+						<div class="news-error u-d-none" id="newsListError">
+							⚠️ Unable to load news. Please try again later.
+						</div>
+					</section>
+
+					<article class="news-detail-card u-d-none" id="newsDetailCard">
+						<div class="news-detail-media" id="newsDetailMedia">
+							<div class="news-detail-placeholder" id="newsDetailPlaceholder">📰</div>
+							<img
+								id="newsDetailImage"
+								class="news-detail-image"
+								src=""
+								alt="News image"
+								style="display: none"
+							/>
+						</div>
+
+						<div class="news-detail-content">
+							<p class="news-detail-meta" id="newsDetailMeta">News</p>
+							<h1 class="news-detail-title" id="newsDetailTitle">News title</h1>
+							<p class="news-detail-summary" id="newsDetailSummary"></p>
+							<div class="news-detail-fulltext" id="newsDetailFullText"></div>
+							<div class="news-detail-fields" id="newsDetailFields"></div>
+
+							<div class="news-detail-actions">
+								<a
+									href="#"
+									id="newsDetailOriginalLink"
+									class="btn btn--signup"
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									Read original source →
+								</a>
+								<a href="index.html#news-feed" class="btn btn--secondary">Back to Home News</a>
+							</div>
+						</div>
+					</article>
+
+					<div class="news-detail-empty u-d-none" id="newsDetailEmpty">
+						<h2>No news selected</h2>
+						<p>
+							Open the Latest News section on the home page and click any card to view the full
+							information here.
+						</p>
+						<a href="index.html#news-feed" class="btn btn--signup">Go to Latest News</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer>
+			<div class="container">
+				<p>&copy; 2026 FinanceTracker. All rights reserved.</p>
+				<p>Data is provided for informational purposes only.</p>
+			</div>
+		</footer>
+	</body>
+</html>

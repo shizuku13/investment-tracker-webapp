@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceTrackerFF - Sign up</title>
+    <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+
+<body>
+    <div class="auth-card">
+        <h1>🚀 Sign up</h1>
+        <p class="subtitle">Create your FinanceTrackerFF account</p>
+
+        <!-- Форма реєстрації з валідацією (ЛР8) -->
+        <form id="signupForm" novalidate>
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="Your name" required>
+                <span class="field-error" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="you@example.com" required>
+                <span class="field-error" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Minimum 8 characters" required>
+                <span class="field-error" id="passwordError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password-confirm">Confirm Password</label>
+                <input type="password" id="password-confirm" placeholder="Repeat password" required>
+                <span class="field-error" id="confirmError"></span>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">Sign up</button>
+        </form>
+
+        <!-- Контейнер для повідомлення про успіх (createElement) -->
+        <div id="formResult"></div>
+
+        <div class="auth-footer">
+            Already have an account? <a href="login.html">Log in</a>
+        </div>
+
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </div>
+
+    <!-- Зовнішній JS-файл для валідації -->
+    <script src="assets/js/config.js?v=2"></script>
+    <script src="assets/js/signup-validation.js?v=2"></script>
+</body>
+</html>

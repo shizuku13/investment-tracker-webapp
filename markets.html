@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FinanceTrackerFF Markets — Live crypto, stock, ETF prices and charts"
+    />
+    <title>FinanceTrackerFF - Markets</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=5" />
+    <link rel="stylesheet" href="assets/css/markets.css?v=5" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/config.js?v=5"></script>
+    <script src="assets/js/header-auth.js?v=5"></script>
+    <script src="assets/js/markets.js?v=6" defer></script>
+  </head>
+
+  <body>
+    <!-- ===========================================================
+         HEADER — Шапка (така ж як на головній)
+         =========================================================== -->
+    <header class="header">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="assets/img/logo.png" alt="FinanceTrackerFF Logo" />
+        </a>
+        <nav class="nav">
+          <ul class="nav__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="markets.html" class="active">Markets</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </nav>
+        <div class="header__right">
+          <a href="login.html" class="btn btn--ghost">Log in</a>
+          <a href="signup.html" class="btn btn--signup">Sign up</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===========================================================
+           СЕКЦІЯ КУРСІВ ВАЛЮТ — USD, EUR, UAH
+           Три картки з крос-курсами.
+           Дані завантажуються з ExchangeRate API (безкоштовний).
+           =========================================================== -->
+      <section class="currency-section">
+        <div class="container">
+          <h2 class="section-title">💱 Currency Rates</h2>
+          <div class="currency-grid">
+            <!-- USD / UAH -->
+            <div class="currency-card">
+              <div class="currency-pair">
+                <span class="currency-flag">🇺🇸</span>
+                <div>
+                  <strong>USD / UAH</strong>
+                  <small>US Dollar → Hryvnia</small>
+                </div>
+              </div>
+              <div class="currency-rate" id="usd-uah">—</div>
+            </div>
+
+            <!-- EUR / UAH -->
+            <div class="currency-card">
+              <div class="currency-pair">
+                <span class="currency-flag">🇪🇺</span>
+                <div>
+                  <strong>EUR / UAH</strong>
+                  <small>Euro → Hryvnia</small>
+                </div>
+              </div>
+              <div class="currency-rate" id="eur-uah">—</div>
+            </div>
+
+            <!-- EUR / USD -->
+            <div class="currency-card">
+              <div class="currency-pair">
+                <span class="currency-flag">🇪🇺</span>
+                <div>
+                  <strong>EUR / USD</strong>
+                  <small>Euro → US Dollar</small>
+                </div>
+              </div>
+              <div class="currency-rate" id="eur-usd">—</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================================================
+           СЕКЦІЯ ГРАФІКА — Chart.js
+           При виборі активу зі списку нижче — тут відображається
+           інтерактивний графік його ціни.
+           Кнопки періоду: 24H, 7D, 30D, 1Y.
+           =========================================================== -->
+      <section class="chart-section">
+        <div class="container">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-info">
+                <h2 id="chart-title">Select an asset below ↓</h2>
+                <div class="chart-price-row u-valign-center">
+                  <span id="chart-price" class="chart-current-price"></span>
+                  <span id="chart-change"></span>
+                  <div id="add-portfolio-container" class="add-portfolio-wrapper u-d-none">
+                    <input type="number" id="portfolio-qty-input" placeholder="Qty" min="0.000001" step="any">
+                    <button id="add-portfolio-btn">+ Add</button>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-periods">
+                <button class="period-btn" data-days="1">24H</button>
+                <button class="period-btn active" data-days="7">7D</button>
+                <button class="period-btn" data-days="30">30D</button>
+                <button class="period-btn" data-days="365">1Y</button>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="priceChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================================================
+           СЕКЦІЯ АКТИВІВ — Вкладки Crypto / Stocks / ETF
+           Таблиця активів з ціною та зміною.
+           Клік по рядку → графік вище оновлюється.
+           =========================================================== -->
+      <section class="assets-section">
+        <div class="container">
+          <!-- Кнопки-вкладки -->
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="crypto">
+              🪙 Cryptocurrency
+            </button>
+            <button class="tab-btn" data-tab="stocks">📈 Stocks</button>
+            <button class="tab-btn" data-tab="etf">📊 ETF</button>
+          </div>
+
+          <!-- Вкладка: Криптовалюти -->
+          <div class="tab-panel active" id="tab-crypto">
+            <div class="asset-table">
+              <div class="asset-table-header">
+                <span class="col-name">Asset</span>
+                <span class="col-price">Price</span>
+                <span class="col-change">24h Change</span>
+              </div>
+              <div class="asset-list" id="crypto-list">
+                <div class="asset-loading">Loading...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Вкладка: Акції -->
+          <div class="tab-panel" id="tab-stocks">
+            <div class="asset-table">
+              <div class="asset-table-header">
+                <span class="col-name">Asset</span>
+                <span class="col-price">Price</span>
+                <span class="col-change">Change</span>
+              </div>
+              <div class="asset-list" id="stocks-list">
+                <div class="asset-loading">Loading...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Вкладка: ETF -->
+          <div class="tab-panel" id="tab-etf">
+            <div class="asset-table">
+              <div class="asset-table-header">
+                <span class="col-name">Asset</span>
+                <span class="col-price">Price</span>
+                <span class="col-change">Change</span>
+              </div>
+              <div class="asset-list" id="etf-list">
+                <div class="asset-loading">Loading...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 FinanceTracker. All rights reserved.</p>
+        <p>Data is provided for informational purposes only.</p>
+      </div>
+    </footer>
+  </body>
+</html>

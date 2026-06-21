@@ -1,0 +1,381 @@
+/* ===========================================================
+   MARKETS PAGE — Стилі сторінки Markets
+   Специфічні стилі для: валютних курсів, графіка, вкладок,
+   таблиці активів.
+   Загальні стилі (header, footer, buttons) — у style.css
+   =========================================================== */
+
+/* ===================== ЗАГОЛОВОК СЕКЦІЇ ===================== */
+.section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* ===================== КУРСИ ВАЛЮТ ===================== */
+.currency-section {
+    padding: 32px 0 16px;
+}
+
+.currency-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.currency-card {
+    background: #1a2736;
+    border: 1px solid #1e2d3d;
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.currency-card:hover {
+    border-color: #10b981;
+    transform: translateY(-2px);
+}
+
+.currency-pair {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.currency-flag {
+    font-size: 32px;
+    line-height: 1;
+}
+
+.currency-pair strong {
+    display: block;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.currency-pair small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.currency-rate {
+    font-size: 24px;
+    font-weight: 700;
+    color: #10b981;
+}
+
+/* ===================== ГРАФІК ===================== */
+.chart-section {
+    padding: 16px 0;
+}
+
+.chart-card {
+    background: #1a2736;
+    border: 1px solid #1e2d3d;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.chart-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.chart-info h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.chart-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.chart-current-price {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.chart-periods {
+    display: flex;
+    gap: 8px;
+}
+
+.period-btn {
+    background: #0f1923;
+    border: 1px solid #1e2d3d;
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.period-btn:hover {
+    border-color: #10b981;
+    color: #ffffff;
+}
+
+.period-btn.active {
+    background: #10b981;
+    border-color: #10b981;
+    color: #ffffff;
+}
+
+.chart-container {
+    position: relative;
+    height: 350px;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ===================== ВКЛАДКИ (TABS) ===================== */
+.assets-section {
+    padding: 24px 0 48px;
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+    background: #151f2b;
+    border-radius: 12px;
+    padding: 4px;
+    overflow-x: auto;
+}
+
+.tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.tab-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-btn.active {
+    background: #10b981;
+    color: #ffffff;
+}
+
+/* Панелі вкладок — приховані за замовчуванням */
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+/* ===================== ТАБЛИЦЯ АКТИВІВ ===================== */
+.asset-table {
+    background: #1a2736;
+    border: 1px solid #1e2d3d;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.asset-table-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    padding: 14px 24px;
+    background: #151f2b;
+    border-bottom: 1px solid #1e2d3d;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.col-price,
+.col-change {
+    text-align: right;
+}
+
+/* ===== РЯДОК АКТИВУ ===== */
+.asset-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid #1e2d3d;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.asset-row:last-child {
+    border-bottom: none;
+}
+
+.asset-row:hover {
+    background: #22334a;
+}
+
+.asset-row.active {
+    background: rgba(16, 185, 129, 0.1);
+    border-left: 3px solid #10b981;
+}
+
+.asset-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.asset-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    background: #334155;
+    flex-shrink: 0;
+}
+
+.asset-name strong {
+    display: block;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.asset-name small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.asset-price-cell {
+    text-align: right;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.asset-change-cell {
+    text-align: right;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.asset-change-cell.positive {
+    color: #10b981;
+}
+
+.asset-change-cell.negative {
+    color: #ef4444;
+}
+
+/* Стан завантаження */
+.asset-loading {
+    padding: 40px;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ===================== АДАПТИВНІСТЬ ===================== */
+
+/* ≥ 576px — планшети */
+@media (min-width: 576px) {
+    .currency-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .chart-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .chart-container {
+        height: 400px;
+    }
+}
+
+/* ≥ 768px — десктоп */
+@media (min-width: 768px) {
+    .section-title {
+        font-size: 28px;
+    }
+
+    .currency-rate {
+        font-size: 28px;
+    }
+
+    .chart-info h2 {
+        font-size: 26px;
+    }
+
+    .chart-current-price {
+        font-size: 32px;
+    }
+}
+
+/* ===================== ADD TO PORTFOLIO ===================== */
+.add-portfolio-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #0f1923;
+    padding: 6px 6px 6px 14px;
+    border-radius: 8px;
+    border: 1px solid #1e2d3d;
+    margin-left: 12px;
+}
+.add-portfolio-wrapper input {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    width: 80px;
+    outline: none;
+}
+.add-portfolio-wrapper input::placeholder {
+    color: #64748b;
+}
+.add-portfolio-wrapper button {
+    background: #10b981;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+.add-portfolio-wrapper button:hover {
+    background: #059669;
+    transform: translateY(-1px);
+}
